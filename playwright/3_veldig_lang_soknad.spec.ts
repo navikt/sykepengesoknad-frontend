@@ -488,7 +488,7 @@ test.describe('Tester støtte for gamle spørsmål', () => {
         await page.goto(`/syk/sykepengesoknad/soknader/${soknad.id}/54?testperson=integrasjon-soknader`)
         await svarJaHovedsporsmal(page)
         await velgCheckbox(page, 'Blomsterbutikken AS')
-        await svarRadio(page, 'Har du annen inntekt eller oppdrag?', 'NEI')
+        await svarRadio(page, 'Har du annen inntekt eller oppdrag i tillegg til dette?', 'NEI')
         await klikkGaVidere(page)
     })
 

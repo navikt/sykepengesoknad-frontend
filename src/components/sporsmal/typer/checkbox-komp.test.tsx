@@ -179,7 +179,7 @@ describe('FLERE_INNTEKTSKILDER_GHOST - hele spørsmålsvisningen', () => {
         await userEvent.click(within(hovedSporsmal).getByRole('radio', { name: 'Ja' }))
 
         expect(await screen.findByText('Hvilke jobbet du mer i?')).toBeInTheDocument()
-        expect(screen.getByText('Har du annen inntekt eller oppdrag?')).toBeInTheDocument()
+        expect(screen.getByText('Har du annen inntekt eller oppdrag i tillegg til dette?')).toBeInTheDocument()
 
         await userEvent.click(screen.getByRole('button', { name: 'Send' }))
 

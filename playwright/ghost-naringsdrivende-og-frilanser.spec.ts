@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test'
+import { frilanserFlereInntektskilderGhost } from '../src/data/mock/data/soknad/frilanser-flere-inntektskilder-ghost'
+import { naringsdrivendeFlereInntektskilderGhost } from '../src/data/mock/data/soknad/naringsdrivende-flere-inntektskilder-ghost'
 
 import {
     harFlereFeilISkjemaet,
@@ -17,10 +19,27 @@ type GhostSoknad = {
     readonly antallSporsmalEtterGhost: number
 }
 
+type DemoScenario = {
+    readonly id: string
+    readonly sporsmal: readonly { readonly tag: string }[]
+}
+
 const ghostSporsmal =
-    'Har du jobbet noe mer i disse enn du vanligvis gjør, mens du var sykemeldt i perioden 1. april - 24. mai 2020?'
-const annenInntektSporsmal = 'Har du hatt annen inntekt eller oppdrag?'
+    'Har du jobbet noe mer i disse enn du vanligvis gjør, mens du var sykmeldt i perioden 1. - 24. april 2020?'
+const annenInntektSporsmal = 'Har du annen inntekt eller oppdrag i tillegg til dette?'
 const ghostFeilmelding = 'Du må svare på om du har jobbet mer enn du pleier i et eller flere arbeidsforhold'
+
+function ghostSoknad(scenario: DemoScenario, testperson: string): GhostSoknad {
+    const ghostIndex = scenario.sporsmal.findIndex((sporsmal) => sporsmal.tag === 'FLERE_INNTEKTSKILDER_GRUPPE')
+    const tilSluttIndex = scenario.sporsmal.findIndex((sporsmal) => sporsmal.tag === 'TIL_SLUTT')
+
+    return {
+        id: scenario.id,
+        testperson,
+        steg: ghostIndex + 1,
+        antallSporsmalEtterGhost: tilSluttIndex - ghostIndex - 1,
+    }
+}
 
 async function gjennomforGhostFlyt(page: Page, soknad: GhostSoknad) {
     await page.goto(
@@ -72,22 +91,15 @@ async function gjennomforGhostFlyt(page: Page, soknad: GhostSoknad) {
 
 test.describe('Ghost-inntekter for selvstendig næringsdrivende', () => {
     test('Fullfører søknad med ghost-inntekter', async ({ page }) => {
-        await gjennomforGhostFlyt(page, {
-            id: 'c1a5f746-d910-4f45-8c23-81e2c4f8a639',
-            testperson: 'selvstendig-naringsdrivende',
-            steg: 6,
-            antallSporsmalEtterGhost: 2,
-        })
+        await gjennomforGhostFlyt(
+            page,
+            ghostSoknad(naringsdrivendeFlereInntektskilderGhost, 'selvstendig-naringsdrivende'),
+        )
     })
 })
 
 test.describe('Ghost-inntekter for frilanser', () => {
     test('Fullfører søknad med ghost-inntekter', async ({ page }) => {
-        await gjennomforGhostFlyt(page, {
-            id: '8d5fa75e-b13e-4ac4-b0e7-cc644647a2c8',
-            testperson: 'frilanser',
-            steg: 4,
-            antallSporsmalEtterGhost: 2,
-        })
+        await gjennomforGhostFlyt(page, ghostSoknad(frilanserFlereInntektskilderGhost, 'frilanser'))
     })
 })
