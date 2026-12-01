@@ -12,39 +12,36 @@ import {
     svarRadioSporsmal,
 } from './utils/utilities'
 
-type GhostSoknad = {
-    readonly id: string
-    readonly testperson: string
-    readonly steg: number
-    readonly antallSporsmalEtterGhost: number
-}
+test.describe('Ghost-inntekter for selvstendig næringsdrivende', () => {
+    const soknad = naringsdrivendeFlereInntektskilderGhost
+    const testperson = 'selvstendig-naringsdrivende'
+    const ghostSteg = 5
+    const antallSporsmalEtterGhost = 5
 
-type DemoScenario = {
-    readonly id: string
-    readonly sporsmal: readonly { readonly tag: string }[]
-}
+    test('Fullfører søknad med ghost-inntekter', async ({ page }) => {
+        await gjennomforGhostFlyt(page, soknad.id, testperson, ghostSteg, antallSporsmalEtterGhost)
+    })
+})
 
-const ghostSporsmal =
-    'Har du jobbet noe mer i disse enn du vanligvis gjør, mens du var sykmeldt i perioden 1. - 24. april 2020?'
-const annenInntektSporsmal = 'Har du annen inntekt eller oppdrag i tillegg til dette?'
-const ghostFeilmelding = 'Du må svare på om du har jobbet mer enn du pleier i et eller flere arbeidsforhold'
+test.describe('Ghost-inntekter for frilanser', () => {
+    const soknad = frilanserFlereInntektskilderGhost
+    const testperson = 'frilanser'
+    const ghostSteg = 5
+    const antallSporsmalEtterGhost = 1
 
-function ghostSoknad(scenario: DemoScenario, testperson: string): GhostSoknad {
-    const ghostIndex = scenario.sporsmal.findIndex((sporsmal) => sporsmal.tag === 'FLERE_INNTEKTSKILDER_GRUPPE')
-    const tilSluttIndex = scenario.sporsmal.findIndex((sporsmal) => sporsmal.tag === 'TIL_SLUTT')
+    test('Fullfører søknad med ghost-inntekter', async ({ page }) => {
+        await gjennomforGhostFlyt(page, soknad.id, testperson, ghostSteg, antallSporsmalEtterGhost)
+    })
+})
 
-    return {
-        id: scenario.id,
-        testperson,
-        steg: ghostIndex + 1,
-        antallSporsmalEtterGhost: tilSluttIndex - ghostIndex - 1,
-    }
-}
-
-async function gjennomforGhostFlyt(page: Page, soknad: GhostSoknad) {
-    await page.goto(
-        `/syk/sykepengesoknad/soknader/${soknad.id}/${soknad.steg}?testperson=${soknad.testperson}&id=${soknad.id}`,
-    )
+async function gjennomforGhostFlyt(
+    page: Page,
+    soknadId: string,
+    testperson: string,
+    ghostSteg: number,
+    antallSporsmalEtterGhost: number,
+) {
+    await page.goto(`/syk/sykepengesoknad/soknader/${soknadId}/${ghostSteg}?testperson=${testperson}&id=${soknadId}`)
 
     await test.step('Viser ghost-inntekter og validerer obligatorisk svar', async () => {
         await harSynligTekst(page, 'Andre arbeidsforhold vi har registrert på deg:')
@@ -56,50 +53,46 @@ async function gjennomforGhostFlyt(page: Page, soknad: GhostSoknad) {
         )
 
         await klikkGaVidere(page, true)
-        await harFlereFeilISkjemaet(page, 2, [ghostFeilmelding, 'Du må svare på om du har annen inntekt eller oppdrag'])
+        await harFlereFeilISkjemaet(page, 2, [
+            'Du må svare på om du har jobbet mer enn du pleier i et eller flere arbeidsforhold',
+            'Du må svare på om du har annen inntekt eller oppdrag',
+        ])
     })
 
     await test.step('Svarer på ghost-inntekter og annen inntekt', async () => {
-        await svarRadioSporsmal(page, ghostSporsmal, 'Ja')
+        await svarRadioSporsmal(
+            page,
+            'Har du jobbet noe mer i disse enn du vanligvis gjør, mens du var sykmeldt i perioden 1. - 24. april 2020?',
+            'Ja',
+        )
         await svarCheckboxSporsmal(page, 'Hvilke jobbet du mer i?', 'Ruter')
-        await harSynligTekst(page, annenInntektSporsmal)
+        await harSynligTekst(page, 'Har du annen inntekt eller oppdrag i tillegg til dette?')
 
-        await svarRadioSporsmal(page, annenInntektSporsmal, 'Ja')
+        await svarRadioSporsmal(page, 'Har du annen inntekt eller oppdrag i tillegg til dette?', 'Ja')
         await svarCheckboxSporsmal(page, 'Hva slags arbeid eller inntekt gjelder dette?', 'Styreverv')
         await klikkGaVidere(page)
     })
 
     await test.step('Går til oppsummering', async () => {
-        for (let index = 0; index < soknad.antallSporsmalEtterGhost; index++) {
+        for (let index = 0; index < antallSporsmalEtterGhost; index++) {
             await svarNeiHovedsporsmal(page)
             await klikkGaVidere(page)
         }
 
         const oppsummering = page.getByRole('region', { name: 'Oppsummering fra søknaden' })
-        await sporsmalOgSvar(oppsummering, ghostSporsmal, 'Ja')
+        await sporsmalOgSvar(
+            oppsummering,
+            'Har du jobbet noe mer i disse enn du vanligvis gjør, mens du var sykmeldt i perioden 1. - 24. april 2020?',
+            'Ja',
+        )
         await sporsmalOgSvar(oppsummering, 'Hvilke jobbet du mer i?', 'Ruter')
-        await sporsmalOgSvar(oppsummering, annenInntektSporsmal, 'Ja')
+        await sporsmalOgSvar(oppsummering, 'Har du annen inntekt eller oppdrag i tillegg til dette?', 'Ja')
         await sporsmalOgSvar(oppsummering, 'Hva slags arbeid eller inntekt gjelder dette?', 'Styreverv')
     })
 
     await test.step('Sender søknaden og ser kvittering', async () => {
         await page.getByRole('button', { name: 'Send søknaden' }).click()
-        await expect(page).toHaveURL(new RegExp(`/kvittering/${soknad.id}`))
+        await expect(page).toHaveURL(new RegExp(`/kvittering/${soknadId}`))
         await expect(page.getByText('Søknaden er sendt')).toBeVisible()
     })
 }
-
-test.describe('Ghost-inntekter for selvstendig næringsdrivende', () => {
-    test('Fullfører søknad med ghost-inntekter', async ({ page }) => {
-        await gjennomforGhostFlyt(
-            page,
-            ghostSoknad(naringsdrivendeFlereInntektskilderGhost, 'selvstendig-naringsdrivende'),
-        )
-    })
-})
-
-test.describe('Ghost-inntekter for frilanser', () => {
-    test('Fullfører søknad med ghost-inntekter', async ({ page }) => {
-        await gjennomforGhostFlyt(page, ghostSoknad(frilanserFlereInntektskilderGhost, 'frilanser'))
-    })
-})
