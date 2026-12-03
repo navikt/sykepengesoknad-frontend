@@ -16,6 +16,7 @@ const arbeidssituasjonTekst: Record<RSArbeidssituasjon, string> = {
     [RSArbeidssituasjon.JORDBRUKER]: 'jordbruker',
     [RSArbeidssituasjon.ANNET]: 'annet',
     [RSArbeidssituasjon.BARNEPASSER]: 'barnepasser',
+    [RSArbeidssituasjon.VERNEPLIKTIG]: 'vernepliktig',
 }
 
 const periodeTekst = (periode: RSSoknadsperiode): string =>

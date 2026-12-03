@@ -307,6 +307,11 @@ const SporsmalTekster = {
     'soknad.feilmelding.FISKER_LOTT_OPPRETTHOLDT_INNTEKT': 'Du må svare på om du har hatt inntekt mens du var sykmeldt',
     'soknad.feilmelding.FISKER_LOTT_OPPRETTHOLDT_INNTEKT_GRADERT':
         'Du må svare på om du har hatt inntekt mens du var sykmeldt',
+
+    'soknad.feilmelding.VERNEPLIKTIG_TJENESTE_GRUPPE': 'Du må svare på når tjenesten startet og tjenestens varighet',
+    'soknad.feilmelding.VERNEPLIKTIG_TJENESTE_START_DATO': 'Du må svare på når tjenesten startet',
+    'soknad.feilmelding.VERNEPLIKTIG_TJENESTE_VARIGHET': 'Du må svare på tjenestens varighet',
+    'soknad.feilmelding.VERNEPLIKTIG_DIMITTERT_DATO': 'Du må svare på når du har dimittert',
 }
 
 export default SporsmalTekster

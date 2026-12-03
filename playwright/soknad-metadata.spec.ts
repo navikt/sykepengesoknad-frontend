@@ -4,9 +4,27 @@ import { arbeidstaker } from '../src/data/mock/data/soknad/arbeidstaker'
 import { arbeidstakerToPerioder } from '../src/data/mock/data/soknad/arbeidstaker-to-perioder'
 import { arbeidstakerTrePerioder } from '../src/data/mock/data/soknad/arbeidstaker-tre-perioder'
 import { arbeidstakerMangePerioder } from '../src/data/mock/data/soknad/arbeidstaker-mange-perioder'
+import { veldigLangSoknad } from '../src/data/mock/data/soknad/veldig-lang-soknad'
 import { apneReadmore, checkViStolerPaDeg } from './utils/utilities'
 
 test.describe('SoknadMetadata', () => {
+    test('viser vernepliktig uten arbeidsgiver', async ({ page }) => {
+        await page.route(`**/api/sykepengesoknad-backend/api/v2/soknad/${veldigLangSoknad.id}*`, (route) =>
+            route.fulfill({
+                json: {
+                    ...veldigLangSoknad,
+                    arbeidsgiver: null,
+                    arbeidssituasjon: 'VERNEPLIKTIG',
+                    soknadstype: 'ANNET_ARBEIDSFORHOLD',
+                },
+            }),
+        )
+
+        await page.goto(`/syk/sykepengesoknad/soknader/${veldigLangSoknad.id}/2?testperson=integrasjon-soknader`)
+
+        await expect(page.getByText('Sykmeldt som: vernepliktig', { exact: true })).toBeVisible()
+    })
+
     test('viser én periode inline med strong label', async ({ page }) => {
         await page.goto(`/syk/sykepengesoknad?testperson=arbeidstaker`)
 

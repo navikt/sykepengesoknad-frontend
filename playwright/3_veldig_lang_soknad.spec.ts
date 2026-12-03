@@ -492,8 +492,40 @@ test.describe('Tester støtte for gamle spørsmål', () => {
         await klikkGaVidere(page)
     })
 
-    test('Side 55 - Oppsummering, innnsedig og kvittering', async ({ page }) => {
+    test('Side 55 - VERNEPLIKTIG_TJENESTE_GRUPPE', async ({ page }) => {
         await page.goto(`/syk/sykepengesoknad/soknader/${soknad.id}/55?testperson=integrasjon-soknader`)
+        await harSynligTittel(page, 'Tjenesten', 2)
+        await harSynligTekst(page, 'Svar ut fra planlagt lengde, også hvis du måtte avbryte.')
+        await validerAxeUtilityWrapper(page, test.info())
+
+        await klikkGaVidere(page, true)
+        await expect(page.getByRole('link', { name: 'Datoen følger ikke formatet dd.mm.åååå' })).toBeVisible()
+        await expect(page.getByRole('link', { name: 'Du må svare på tjenestens varighet' })).toBeVisible()
+
+        await page.getByRole('textbox', { name: 'Når startet du i tjenesten som vernepliktig?' }).fill('01.03.2020')
+        await svarRadio(page, 'Varer eller varte tjenesten mer enn 28 dager?', 'JA')
+        await svarRadio(page, 'Varer eller varte tjenesten mer enn 28 dager?', 'NEI')
+        await klikkGaVidere(page)
+    })
+
+    test('Side 56 - VERNEPLIKTIG_DIMITTERT_DATO', async ({ page }) => {
+        await page.goto(`/syk/sykepengesoknad/soknader/${soknad.id}/56?testperson=integrasjon-soknader`)
+        await harSynligTittel(page, 'Dimittering', 2)
+        await harSynligTekst(
+            page,
+            'Du kan få sykepenger fra og med dagen etter at du ble dimittert, også hvis det var midlertidig. Er du ikke dimittert ennå, kan du lagre søknaden og fortsette senere.',
+        )
+        await validerAxeUtilityWrapper(page, test.info())
+
+        await klikkGaVidere(page, true)
+        await expect(page.getByRole('link', { name: 'Datoen følger ikke formatet dd.mm.åååå' })).toBeVisible()
+
+        await page.getByRole('textbox', { name: 'Når ble du dimittert fra tjenesten?' }).fill('01.04.2020')
+        await klikkGaVidere(page)
+    })
+
+    test('Side 57 - Oppsummering, innnsedig og kvittering', async ({ page }) => {
+        await page.goto(`/syk/sykepengesoknad/soknader/${soknad.id}/57?testperson=integrasjon-soknader`)
         await harSynligTittel(page, 'Oppsummering', 1)
         await validerAxeUtilityWrapper(page, test.info())
 
