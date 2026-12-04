@@ -5,6 +5,7 @@ const OpplysningerTekster = {
     'sykepengesoknad.sykmelding-utdrag.arbeidsgiver': 'Arbeidsgiver',
     'din-sykmelding.arbeidssituasjon.alternativ.frilanser': 'Jeg er frilanser',
     'din-sykmelding.arbeidssituasjon.alternativ.naeringsdrivende': 'Jeg er selvstendig næringsdrivende',
+    'din-sykmelding.arbeidssituasjon.alternativ.vernepliktig': 'Jeg er vernepliktig',
     'din-sykmelding.arbeidssituasjon.alternativ.annet': 'Uavklart arbeidssituasjon',
     'din-sykmelding.arbeidssituasjon.alternativ.arbeidsledig': 'Jeg er arbeidsledig eller permittert',
     'din-sykmelding.arbeidssituasjon.alternativ.arbeidstaker': 'Jeg er ansatt',

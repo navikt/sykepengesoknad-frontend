@@ -6,6 +6,7 @@ export enum RSArbeidssituasjon {
     FISKER = 'FISKER',
     JORDBRUKER = 'JORDBRUKER',
     BARNEPASSER = 'BARNEPASSER',
+    VERNEPLIKTIG = 'VERNEPLIKTIG',
     ANNET = 'ANNET',
 }
 
@@ -14,6 +15,7 @@ export type RSArbeidssituasjonType =
     | 'FRILANSER'
     | 'ARBEIDSTAKER'
     | 'ARBEIDSLEDIG'
+    | 'VERNEPLIKTIG'
     | 'ANNET'
     | 'FISKER'
     | 'JORDBRUKER'

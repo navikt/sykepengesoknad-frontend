@@ -25,6 +25,7 @@ import { avklaringIfbmReise } from '../sporsmal/avklaring-ifbm-reise'
 import { fiskerLottOpprettholdtInntekt } from '../sporsmal/fisker-lott-opprettholdt-inntekt'
 import { fiskerLottOpprettholdtInntektGradert } from '../sporsmal/fisker-lott-opprettholdt-inntekt-gradert'
 import { flereInntektskilderGhost } from '../sporsmal/flere-inntektskilder-ghost'
+import { vernepliktigDimittertDato, vernepliktigTjeneste } from '../sporsmal/vernepliktig'
 import andreInntektskilderV2 from '../sporsmal/andre-inntektskilder-v2'
 import { ansvarserklaring } from '../sporsmal/ansvarserklaring'
 import { arbeidUnderveis100Prosent } from '../sporsmal/arbeid-underveis-100-prosent'
@@ -228,6 +229,8 @@ export const veldigLangSoknad: RSSoknad = {
         fiskerLottOpprettholdtInntekt(),
         fiskerLottOpprettholdtInntektGradert(),
         flereInntektskilderGhost(),
+        vernepliktigTjeneste(),
+        vernepliktigDimittertDato(),
         oppsummering(),
     ]),
     egenmeldtSykmelding: false,

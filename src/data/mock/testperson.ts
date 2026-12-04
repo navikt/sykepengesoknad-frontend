@@ -49,6 +49,7 @@ import {
     friskmeldtTilArbeidsformidlingPerson,
     sisteSoknadFriskTilArbeidPerson,
 } from './data/personas/friskmeldt-til-arbeidsformidling'
+import { vernepliktigPerson } from './data/personas/vernepliktig'
 
 type PersonaKey =
     | 'uten-data'
@@ -96,6 +97,7 @@ type PersonaKey =
     | 'fta-en-ny'
     | 'fta-siste'
     | 'friskmeldt-til-arbeidsformidling'
+    | 'vernepliktig'
 
 export type PersonaData = Partial<Record<PersonaKey, Persona>>
 
@@ -152,6 +154,7 @@ export function testpersonerGruppert(): PersonaGroup {
             ['frilanser']: jsonDeepCopy(frilanserPerson),
             ['selvstendig-naringsdrivende']: jsonDeepCopy(selvstendigNaringsdrivende),
             ['fisker']: jsonDeepCopy(fiskePerson),
+            ['vernepliktig']: jsonDeepCopy(vernepliktigPerson),
         },
         ['andre-soknader']: {
             ['behandlingsdager']: jsonDeepCopy(behandlingsdagerPerson),

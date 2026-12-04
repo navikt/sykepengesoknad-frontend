@@ -122,6 +122,9 @@ const SoknadenTekster = {
     'sykepengesoknad.naringsdrivende_varig_endring.tittel': 'Endringer i arbeidsituasjonen din',
     'sykepengesoknad.fisker_lott_opprettholdt_inntekt.tittel': 'Lottinntekt mens du var sykmeldt',
     'sykepengesoknad.fisker_lott_opprettholdt_inntekt_gradert.tittel': 'Lottinntekt mens du var sykmeldt',
+
+    'sykepengesoknad.vernepliktig_tjeneste_gruppe.tittel': 'Tjenesten',
+    'sykepengesoknad.vernepliktig_dimittert_dato.tittel': 'Dimittering',
 }
 
 export default SoknadenTekster
