@@ -146,11 +146,26 @@ test('Alle sporsmal tag fra testdata ligger i kjenteTags', () => {
     })
     expect(manglerTagsIKoden).toBeFalsy()
 })
+
+test('Fjerner indeks fra tag uten å endre versjon', () => {
+    expect(fjernIndeksFraTag('HVOR_MYE_TIMER_2')).toBe('HVOR_MYE_TIMER')
+    expect(fjernIndeksFraTag('JOBBET_MER_I_VALG2')).toBe('JOBBET_MER_I_VALG')
+    expect(fjernIndeksFraTag('ANDRE_INNTEKTSKILDER_V2')).toBe('ANDRE_INNTEKTSKILDER_V2')
+})
+
+const fjernIndeksFraTag = (tag: string): string => {
+    if (/_V\d+$/.test(tag)) {
+        return tag
+    }
+
+    return tag.replace(/_?\d+$/, '')
+}
+
 const hentAlleTags = (sporsmal: ReadonlyArray<Sporsmal>): Set<string> => {
     const flatSoknad = flattenSporsmal(sporsmal)
     const tags = new Set<string>()
     flatSoknad.forEach((spm) => {
-        tags.add(spm.tag)
+        tags.add(fjernIndeksFraTag(spm.tag))
     })
     return tags
 }

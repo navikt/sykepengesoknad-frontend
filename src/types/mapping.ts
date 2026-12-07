@@ -18,11 +18,6 @@ export function skapSporsmal(spm: RSSporsmal, kriterie: RSVisningskriterieType |
         tagIndex = numtag
         tag = orgarr.join('_')
     }
-    const ghostTagIndex = /^JOBBET_MER_I_VALG(\d+)$/.exec(spm.tag)
-    if (ghostTagIndex) {
-        tag = 'JOBBET_MER_I_VALG'
-        tagIndex = Number(ghostTagIndex[1])
-    }
     const svarliste = {
         svar: spm.svar.map((svar) => {
             const hentVerdi = () => {
