@@ -148,7 +148,9 @@ export const Soknaden = () => {
                     sporsmal?.tag == 'MEDLEMSKAP_OPPHOLDSTILLATELSE_V2' ||
                     sporsmal?.tag == 'NYTT_ARBEIDSFORHOLD_UNDERVEIS' ||
                     sporsmal?.tag == 'JOBBET_DU_GRADERT' ||
-                    sporsmal?.tag == 'ARBEID_UNDERVEIS_100_PROSENT') && (
+                    sporsmal?.tag == 'ARBEID_UNDERVEIS_100_PROSENT' ||
+                    sporsmal?.tag == 'VERNEPLIKTIG_TJENESTE_GRUPPE' ||
+                    sporsmal?.tag == 'VERNEPLIKTIG_DIMITTERT_DATO') && (
                     <FlexjarSporsmal soknad={valgtSoknad} sporsmal={sporsmal} steg={stegNo} />
                 )}
             {skalViseNyFlexjar && <FlexjarSporsmalV2 soknad={valgtSoknad} sporsmal={sporsmal} steg={stegNo} />}
