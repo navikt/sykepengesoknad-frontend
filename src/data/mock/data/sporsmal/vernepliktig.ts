@@ -1,6 +1,18 @@
-import { RSSporsmal } from '../../../../types/rs-types/rs-sporsmal'
+import { addMonths, addYears, format, subYears } from 'date-fns'
 
-export const vernepliktigTjeneste = (): RSSporsmal => ({
+import { RSSporsmal } from '../../../../types/rs-types/rs-sporsmal'
+import { toDate } from '../../../../utils/dato-utils'
+
+const datoGrenser = (fom: string) => ({
+    min: format(subYears(toDate(fom), 3), 'yyyy-MM-dd'),
+    max: format(addMonths(addYears(toDate(fom), 1), 6), 'yyyy-MM-dd'),
+})
+
+type VernepliktigProps = {
+    readonly fom: string
+}
+
+export const vernepliktigTjeneste = ({ fom }: VernepliktigProps): RSSporsmal => ({
     id: '1239b2b6-dfe5-4c54-866f-9f897310b73a',
     tag: 'VERNEPLIKTIG_TJENESTE_GRUPPE',
     sporsmalstekst: null,
@@ -17,8 +29,7 @@ export const vernepliktigTjeneste = (): RSSporsmal => ({
             sporsmalstekst: 'Når startet du i tjenesten som vernepliktig?',
             undertekst: null,
             svartype: 'DATO',
-            min: null,
-            max: null,
+            ...datoGrenser(fom),
             kriterieForVisningAvUndersporsmal: null,
             svar: [],
             undersporsmal: [],
@@ -38,15 +49,14 @@ export const vernepliktigTjeneste = (): RSSporsmal => ({
     ],
 })
 
-export const vernepliktigDimittertDato = (): RSSporsmal => ({
+export const vernepliktigDimittertDato = ({ fom }: VernepliktigProps): RSSporsmal => ({
     id: '9cfb22bb-d7ee-40ab-81a2-42de5fb33408',
     tag: 'VERNEPLIKTIG_DIMITTERT_DATO',
     sporsmalstekst: 'Når ble du dimittert fra tjenesten?',
     undertekst:
         'Du kan få sykepenger fra og med dagen etter at du ble dimittert, også hvis det var midlertidig. Er du ikke dimittert ennå, kan du lagre søknaden og fortsette senere.',
     svartype: 'DATO',
-    min: null,
-    max: null,
+    ...datoGrenser(fom),
     kriterieForVisningAvUndersporsmal: null,
     svar: [],
     undersporsmal: [],
