@@ -7,6 +7,52 @@ import { validerAxeUtilityWrapper } from './uuvalidering'
 const soknadId = vernepliktigSoknad.id
 
 test.describe('Vernepliktig', () => {
+    test('Validerer grenser for tjenestestart og dimittering', async ({ page }) => {
+        const baseUrl = `/syk/sykepengesoknad/soknader/${soknadId}`
+        const tjenesteStart = page.getByRole('textbox', { name: 'Når startet du i tjenesten som vernepliktig?' })
+
+        await page.goto(`${baseUrl}/4?testperson=vernepliktig`)
+        await tjenesteStart.fill('31.03.2017')
+        await page.getByRole('radio', { name: 'Ja' }).click()
+        await klikkGaVidere(page, true)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/4`))
+        await expect(page.getByRole('link', { name: 'Datoen kan ikke være før 01.04.2017' })).toBeVisible()
+
+        await tjenesteStart.fill('01.04.2017')
+        await klikkGaVidere(page)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/5`))
+        await klikkTilbake(page)
+
+        await tjenesteStart.fill('02.10.2021')
+        await klikkGaVidere(page, true)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/4`))
+        await expect(page.getByRole('link', { name: 'Datoen kan ikke være etter 01.10.2021' })).toBeVisible()
+
+        await tjenesteStart.fill('01.10.2021')
+        await klikkGaVidere(page)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/5`))
+
+        const dimittertDato = page.getByRole('textbox', { name: 'Når ble du dimittert fra tjenesten?' })
+        await dimittertDato.fill('31.03.2017')
+        await klikkGaVidere(page, true)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/5`))
+        await expect(page.getByRole('link', { name: 'Datoen kan ikke være før 01.04.2017' })).toBeVisible()
+
+        await dimittertDato.fill('01.04.2017')
+        await klikkGaVidere(page)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/6`))
+        await klikkTilbake(page)
+
+        await dimittertDato.fill('02.10.2021')
+        await klikkGaVidere(page, true)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/5`))
+        await expect(page.getByRole('link', { name: 'Datoen kan ikke være etter 01.10.2021' })).toBeVisible()
+
+        await dimittertDato.fill('01.10.2021')
+        await klikkGaVidere(page)
+        await expect(page).toHaveURL(new RegExp(`${soknadId}/6`))
+    })
+
     for (const varighet of ['Ja', 'Nei']) {
         test(`Gjennomfører vernepliktig søknad med ${varighet.toLowerCase()} på tjenestens varighet`, async ({
             page,
