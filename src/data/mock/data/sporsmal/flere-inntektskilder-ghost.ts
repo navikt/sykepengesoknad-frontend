@@ -5,7 +5,7 @@ import { formatterPeriode } from './utils/backend-datoformat'
 
 const defaultFom = '2020-04-01'
 const defaultTom = '2020-05-24'
-const defaultGhostInntekter: RSKjentInntektskilde[] = [
+export const defaultGhostInntekter: RSKjentInntektskilde[] = [
     { navn: 'Ruter', orgnummer: '222', kilde: RSKilde.INNTEKTSKOMPONENTEN },
     { navn: 'Blomsterbutikken AS', orgnummer: '111', kilde: RSKilde.INNTEKTSKOMPONENTEN },
     {
