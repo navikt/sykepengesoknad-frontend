@@ -34,7 +34,7 @@
         "prom-client": "^15.1.3",
         "react": "^19.3.1",
         "react-dom": "^19.3.1",
-        "react-hook-form": "^7.92.0",
+        "react-hook-form": "^7.93.0",
         "remeda": "^2.62.4",
         "tailwind-merge": "^3.7.1",
         "uuid": "^14.0.3",
