@@ -36,7 +36,7 @@
         "react-dom": "^19.3.1",
         "react-hook-form": "^7.92.0",
         "remeda": "^2.62.4",
-        "tailwind-merge": "^3.7.1",
+        "tailwind-merge": "^3.7.3",
         "uuid": "^14.0.3",
         "zod": "^4.6.7"
     },
