@@ -60,7 +60,8 @@ const KvitteringSide = () => {
     const skalViseFlexjar =
         flexjarToggle.enabled ||
         valgtSoknad?.soknadstype == RSSoknadstype.FRISKMELDT_TIL_ARBEIDSFORMIDLING ||
-        valgtSoknad?.soknadstype == RSSoknadstype.FISKERE
+        valgtSoknad?.soknadstype == RSSoknadstype.FISKERE ||
+        valgtSoknad?.arbeidssituasjon == 'VERNEPLIKTIG'
 
     return (
         <>
