@@ -13,6 +13,7 @@ export const FlexjarKvittering = () => {
     const feedbackProps: Record<string, string | undefined | boolean> = {
         soknadstype: valgtSoknad?.soknadstype.toString(),
         ventetidsSøknad: !!valgtSoknad?.ventetidSykmeldingUuid,
+        arbeidssituasjon: valgtSoknad?.arbeidssituasjon,
     }
     return (
         <EmojiFlexjar
