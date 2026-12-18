@@ -11,10 +11,14 @@ const appDirectives = {
     'img-src': ["'self'", 'data:', 'blob:'],
 }
 
+const skjulLokaltDevOverlay = process.env.NEXT_HIDE_DEV_OVERLAY === 'true'
+
 /**
  * @type {import("next").NextConfig}
  */
 const nextConfig = {
+    devIndicators: skjulLokaltDevOverlay ? false : undefined,
+    experimental: skjulLokaltDevOverlay ? { agentUpgrade: false } : undefined,
     async headers() {
         const csp = await buildCspHeader(appDirectives, { env: process.env.NEXT_PUBLIC_DECORATOR_ENV })
 
