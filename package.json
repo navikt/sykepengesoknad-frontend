@@ -75,7 +75,7 @@
     "scripts": {
         "dev": "NEXT_PUBLIC_MOCK_BACKEND=true next dev -p 3000  | pino-pretty",
         "local": "NEXT_PUBLIC_LOCAL_BACKEND=true next dev -p 3000 | pino-pretty",
-        "dev-ingen-dekorator": "NEXT_PUBLIC_MOCK_BACKEND=true NO_DECORATOR=true npm run dev  | pino-pretty",
+        "dev-ingen-dekorator": "NEXT_PUBLIC_MOCK_BACKEND=true NO_DECORATOR=true NEXT_HIDE_DEV_OVERLAY=true npm run dev | pino-pretty",
         "start": "next start -p 3000",
         "start-ingen-dekorator": "NO_DECORATOR=true npm start",
         "build": "next build",
