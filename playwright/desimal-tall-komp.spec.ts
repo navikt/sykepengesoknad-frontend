@@ -13,7 +13,7 @@ test.describe('Tester at riktig antall desimaler sendes til backend', () => {
         await test.step('Fyller inn verdier for TALL og PROSENT', async () => {
             await svarJaHovedsporsmal(page)
             await page.getByRole('textbox', { name: 'Hvor mange timer i uken' }).fill('37.321')
-            await svarRadioGruppe(page, 'Hvor mye jobbet du tilsammen', 'Prosent')
+            await svarRadioGruppe(page, 'Hvor mye jobbet du til sammen', 'Prosent')
             await page.getByRole('textbox', { name: 'Oppgi prosent' }).fill('50.321')
             await validerAxeUtilityWrapper(page, test.info())
         })
@@ -59,7 +59,7 @@ test.describe('Tester at riktig antall desimaler sendes til backend', () => {
         await test.step('Fyller inn verdier med komma', async () => {
             await svarJaHovedsporsmal(page)
             await page.getByRole('textbox', { name: 'Hvor mange timer i uken' }).fill('36,99')
-            await svarRadioGruppe(page, 'Hvor mye jobbet du tilsammen', 'Prosent')
+            await svarRadioGruppe(page, 'Hvor mye jobbet du til sammen', 'Prosent')
             await page.getByRole('textbox', { name: 'Oppgi prosent' }).fill('50.321wsergergwegr')
             await validerAxeUtilityWrapper(page, test.info())
         })
@@ -82,7 +82,7 @@ test.describe('Tester at riktig antall desimaler sendes til backend', () => {
         await test.step('Fyller inn verdier uten desimaler', async () => {
             await svarJaHovedsporsmal(page)
             await page.getByRole('textbox', { name: 'Hvor mange timer i uken' }).fill('36')
-            await svarRadioGruppe(page, 'Hvor mye jobbet du tilsammen', 'Prosent')
+            await svarRadioGruppe(page, 'Hvor mye jobbet du til sammen', 'Prosent')
             await page.getByRole('textbox', { name: 'Oppgi prosent' }).fill('50.321wsergergwegr')
             await validerAxeUtilityWrapper(page, test.info())
         })
