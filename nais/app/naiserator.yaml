@@ -66,6 +66,8 @@ spec:
         - application: sokos-kontoregister-person
           namespace: okonomi
         - application: nav-dekoratoren
+          namespace: navno
+        - application: nav-dekoratoren
           namespace: personbruker
       external:
   {{#each external-host}}
