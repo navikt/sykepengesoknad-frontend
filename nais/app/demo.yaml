@@ -28,6 +28,8 @@ spec:
     outbound:
       rules:
         - application: nav-dekoratoren
+          namespace: navno
+        - application: nav-dekoratoren
           namespace: personbruker
   {{#if TTL_HOURS}}
   ttl: {{ TTL_HOURS }}
