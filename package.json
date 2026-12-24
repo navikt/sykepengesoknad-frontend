@@ -68,7 +68,7 @@
         "prettier": "^3.10.3",
         "start-server-and-test": "^3.0.13",
         "tailwindcss": "^4.1.16",
-        "ts-loader": "^9.5.7",
+        "ts-loader": "^10.0.0",
         "typescript": "^6.0.3",
         "vitest": "^5.1.2"
     },
