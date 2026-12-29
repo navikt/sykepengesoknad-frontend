@@ -19,17 +19,14 @@
         "@navikt/oasis": "^4.2.3",
         "@tanstack/react-query": "^5.108.4",
         "@tanstack/react-query-devtools": "^5.108.4",
-        "@types/smoothscroll-polyfill": "^0.3.4",
         "@unleash/nextjs": "^1.6.7",
         "classnames": "^2.5.1",
         "cookie": "^2.0.2",
         "date-fns": "^4.4.0",
         "html-react-parser": "^6.1.13",
-        "jose": "^6.3.1",
         "next-logger": "^5.0.2",
         "nextleton": "^0.6.1",
         "node-cache": "^5.1.2",
-        "node-fetch": "^3.3.2",
         "pino-pretty": "^13.2.0",
         "prom-client": "^15.1.3",
         "react": "^19.3.1",
@@ -42,7 +39,6 @@
     },
     "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
-        "@eslint/eslintrc": "^3.3.7",
         "@navikt/tsm-prettier": "^2.0.1",
         "@playwright/test": "^1.66.1",
         "@tailwindcss/postcss": "^4.3.5",
@@ -50,11 +46,9 @@
         "@testing-library/jest-dom": "^8.0.0",
         "@testing-library/react": "^16.3.3",
         "@testing-library/user-event": "^14.6.15",
-        "@types/jsdom": "^30.0.0",
         "@types/node": "^22.12.0",
         "@types/react": "^19.3.4",
         "@types/react-dom": "^19.3.0",
-        "@types/uuid": "^10.0.0",
         "@vitejs/plugin-react": "^6.3.1",
         "axe-core": "^4.14.1",
         "eslint": "^9.39.5",
@@ -66,9 +60,7 @@
         "next": "^16.5.3",
         "postcss": "^8.5.34",
         "prettier": "^3.10.3",
-        "start-server-and-test": "^3.0.13",
         "tailwindcss": "^4.1.16",
-        "ts-loader": "^9.5.7",
         "typescript": "^6.0.3",
         "vitest": "^5.1.2"
     },
@@ -96,8 +88,5 @@
         "lint:fix": "eslint src playwright --fix",
         "format": "npm run prettier:write && npm run lint:fix"
     },
-    "prettier": "@navikt/tsm-prettier",
-    "optionalDependencies": {
-        "@rollup/rollup-linux-x64-gnu": "^4.63.1"
-    }
+    "prettier": "@navikt/tsm-prettier"
 }
